@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoiLicious Menu</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#fff5f5;
+}
+
+header{
+    background:#b71c1c;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.order-number{
+    font-size:16px;
+}
+
+.section{
+    padding:20px;
+}
+
+h2{
+    background:#d32f2f;
+    color:white;
+    padding:10px;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+.controls button{
+    padding:5px 10px;
+    font-size:16px;
+    margin:0 5px;
+}
+
+.combo{
+    background:#d32f2f;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+#addressBox{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#b71c1c;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+    cursor:move;
+    width:220px;
+    font-size:14px;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#d32f2f;
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+
+.billing{
+    background:#b71c1c;
+    color:white;
+    padding:15px;
+    position:fixed;
+    bottom:0;
+    width:100%;
+}
+
+input{
+    padding:8px;
+    margin:5px 0;
+    width:100%;
+}
+
+.customer-details{
+    margin-bottom:10px;
+}
+
+.whatsapp-btn{
+    background:#25D366;
+    padding:10px;
+    color:white;
+    text-align:center;
+    cursor:pointer;
+    margin-top:10px;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+POILICIOUS MENU
+<div class="order-number">ORDER NOW: 8369649059</div>
+</header>
+
+<div id="addressBox">
+Behind St Andrews Church,<br>
+Opp. Galaxy Apartments,<br>
+Bandra West,<br>
+Mumbai, Maharashtra 400050
+</div>
+
+<div class="combo">
+CREATE YOUR PERFECT COMBO MEAL!<br><br>
+CHOOSE YOUR:<br>
+POI<br>
+MOJITO & SALTED FRIES<br><br>
+450/-
+</div>
+
+<div class="section">
+
+<h2>POIE SPECIALS</h2>
+<div class="item">The OG Chorizo Poie - 220/- <div class="controls"><button onclick="changeQty('og',220,-1)">-</button><span id="og">0</span><button onclick="changeQty('og',220,1)">+</button></div></div>
+<div class="item">Goan Cafreal Steak Poie - 220/- <div class="controls"><button onclick="changeQty('cafreal',220,-1)">-</button><span id="cafreal">0</span><button onclick="changeQty('cafreal',220,1)">+</button></div></div>
+<div class="item">Baba's Buff Steak Poie - 240/- <div class="controls"><button onclick="changeQty('buff',240,-1)">-</button><span id="buff">0</span><button onclick="changeQty('buff',240,1)">+</button></div></div>
+<div class="item">Prawns Rawa Fry Poie - 230/- <div class="controls"><button onclick="changeQty('prawns',230,-1)">-</button><span id="prawns">0</span><button onclick="changeQty('prawns',230,1)">+</button></div></div>
+
+<h2>BURGERS & SANDWICHES</h2>
+<div class="item">Maa's Homemade Chicken Burger - 180/- <div class="controls"><button onclick="changeQty('burger',180,-1)">-</button><span id="burger">0</span><button onclick="changeQty('burger',180,1)">+</button></div></div>
+<div class="item">Classic Chicken Ham Sandwich - 160/- <div class="controls"><button onclick="changeQty('ham',160,-1)">-</button><span id="ham">0</span><button onclick="changeQty('ham',160,1)">+</button></div></div>
+
+<h2>ROLLS & PIZZA</h2>
+<div class="item">Chicken Hotdog Roll - 160/- <div class="controls"><button onclick="changeQty('hotdog',160,-1)">-</button><span id="hotdog">0</span><button onclick="changeQty('hotdog',160,1)">+</button></div></div>
+<div class="item">Classic Chicken Kebab Roll - 160/- <div class="controls"><button onclick="changeQty('kebab',160,-1)">-</button><span id="kebab">0</span><button onclick="changeQty('kebab',160,1)">+</button></div></div>
+<div class="item">Chicken Tikka Mayo Roll - 180/- <div class="controls"><button onclick="changeQty('tikka',180,-1)">-</button><span id="tikka">0</span><button onclick="changeQty('tikka',180,1)">+</button></div></div>
+<div class="item">Smokin' Chorizo pizza - 250/- <div class="controls"><button onclick="changeQty('pizza',250,-1)">-</button><span id="pizza">0</span><button onclick="changeQty('pizza',250,1)">+</button></div></div>
+
+<h2>FRIES</h2>
+<div class="item">Classic Fries - 120/- <div class="controls"><button onclick="changeQty('fries',120,-1)">-</button><span id="fries">0</span><button onclick="changeQty('fries',120,1)">+</button></div></div>
+<div class="item">Cheesy Fries - 170/- <div class="controls"><button onclick="changeQty('cheesy',170,-1)">-</button><span id="cheesy">0</span><button onclick="changeQty('cheesy',170,1)">+</button></div></div>
+<div class="item">Peri Peri Fries - 150/- <div class="controls"><button onclick="changeQty('peri',150,-1)">-</button><span id="peri">0</span><button onclick="changeQty('peri',150,1)">+</button></div></div>
+
+<h2>MOMOS</h2>
+<table>
+<tr><th>Item</th><th>Steamed</th><th>Fried</th></tr>
+<tr><td>Chicken Momos</td>
+<td><button onclick="changeQty('cms',120,-1)">-</button><span id="cms">0</span><button onclick="changeQty('cms',120,1)">+</button></td>
+<td><button onclick="changeQty('cmf',140,-1)">-</button><span id="cmf">0</span><button onclick="changeQty('cmf',140,1)">+</button></td></tr>
+<tr><td>Chicken Peri Peri Momos</td>
+<td><button onclick="changeQty('ppms',130,-1)">-</button><span id="ppms">0</span><button onclick="changeQty('ppms',130,1)">+</button></td>
+<td><button onclick="changeQty('ppmf',150,-1)">-</button><span id="ppmf">0</span><button onclick="changeQty('ppmf',150,1)">+</button></td></tr>
+<tr><td>Chicken Cheese Momos</td>
+<td><button onclick="changeQty('ccms',150,-1)">-</button><span id="ccms">0</span><button onclick="changeQty('ccms',150,1)">+</button></td>
+<td><button onclick="changeQty('ccmf',170,-1)">-</button><span id="ccmf">0</span><button onclick="changeQty('ccmf',170,1)">+</button></td></tr>
+</table>
+
+<h2>MOJITOS (with boba)</h2>
+<div class="item">Virgin Mint Mojito - 150/- <div class="controls"><button onclick="changeQty('vm',150,-1)">-</button><span id="vm">0</span><button onclick="changeQty('vm',150,1)">+</button></div></div>
+<div class="item">Blue Curaçao Mojito - 150/- <div class="controls"><button onclick="changeQty('bc',150,-1)">-</button><span id="bc">0</span><button onclick="changeQty('bc',150,1)">+</button></div></div>
+<div class="item">Strawberry Crush Mojito - 150/- <div class="controls"><button onclick="changeQty('sc',150,-1)">-</button><span id="sc">0</span><button onclick="changeQty('sc',150,1)">+</button></div></div>
+<div class="item">Lemon Blast Mojito - 150/- <div class="controls"><button onclick="changeQty('lb',150,-1)">-</button><span id="lb">0</span><button onclick="changeQty('lb',150,1)">+</button></div></div>
+
+<h2>Customer Details</h2>
+<div class="customer-details">
+<input id="name" placeholder="Your Name"><br>
+<input id="phone" placeholder="Your Phone Number">
+</div>
+
+<div class="whatsapp-btn" onclick="orderNow()">ORDER ON WHATSAPP</div>
+
+</div>
+
+<div class="billing">
+Total: ₹<span id="total">0</span>
+</div>
+
+<script>
+let total=0;
+
+function changeQty(id,price,change){
+    let el=document.getElementById(id);
+    let qty=parseInt(el.innerText);
+    if(qty+change>=0){
+        qty+=change;
+        total+=price*change;
+        if(total<0) total=0;
+        el.innerText=qty;
+        document.getElementById("total").innerText=total;
+    }
+}
+
+function orderNow(){
+    let name=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let message="New Order%0AName: "+name+"%0APhone: "+phone+"%0ATotal: ₹"+total;
+    window.open("https://wa.me/918369649059?text="+message);
+}
+
+// Make address draggable
+dragElement(document.getElementById("addressBox"));
+function dragElement(elmnt){
+    var pos1=0,pos2=0,pos3=0,pos4=0;
+    elmnt.onmousedown=function(e){
+        e=e||window.event;
+        pos3=e.clientX;
+        pos4=e.clientY;
+        document.onmouseup=function(){document.onmouseup=null;document.onmousemove=null;};
+        document.onmousemove=function(e){
+            e=e||window.event;
+            pos1=pos3-e.clientX;
+            pos2=pos4-e.clientY;
+            pos3=e.clientX;
+            pos4=e.clientY;
+            elmnt.style.top=(elmnt.offsetTop-pos2)+"px";
+            elmnt.style.left=(elmnt.offsetLeft-pos1)+"px";
+        };
+    };
+}
+</script>
+
+</body>
+</html>
